@@ -1,0 +1,5 @@
+# Remote MCP servers for Claude Code (name url), added with
+# `claude mcp add --scope user --transport http`, so every project gets them.
+# Log in (OAuth, per machine) with /mcp in a Claude Code session.
+
+flare https://flareapp.io/mcp

@@ -1,5 +1,6 @@
-# Remote MCP servers for Codex (name url), added with `codex mcp add --url`.
-# `codex mcp add` starts the OAuth login in the browser; the token is per
-# machine. Log in again with `codex mcp login <name>`.
+# Remote MCP servers for Codex (name url [oauth-resource]), added with
+# `codex mcp add --url`. `codex mcp add` starts the OAuth login in the browser;
+# the token is per machine. Log in again with `codex mcp login <name>`.
 
 notion https://mcp.notion.com/mcp
+flare https://flareapp.io/mcp https://flareapp.io/mcp

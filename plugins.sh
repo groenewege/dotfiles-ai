@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Add the Claude Code plugin marketplaces and plugins, and the Codex MCP
-# servers, listed in plugins/. Only adds what is missing; never removes or
-# updates anything.
+# Add the Claude Code plugin marketplaces, plugins and MCP servers, and the
+# Codex MCP servers, listed in plugins/. Only adds what is missing; never
+# removes or updates anything.
 set -euo pipefail
 
 AI_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -18,11 +18,11 @@ list_from() {
 # OAuth server, `codex mcp add` starts the browser login itself; the token is
 # per machine. If that login was skipped: `codex mcp login <name>`.
 if command -v codex >/dev/null; then
-  while read -r name url; do
+  while read -r name url resource; do
     if codex mcp get "$name" >/dev/null 2>&1; then
       ok "Codex MCP server already added: $name"
     else
-      codex mcp add "$name" --url "$url"
+      codex mcp add "$name" --url "$url" ${resource:+--oauth-resource "$resource"}
       ok "Codex MCP server added: $name (not logged in? codex mcp login $name)"
     fi
   done < <(list_from "$AI_DIR/plugins/codex-mcp-servers.txt")
@@ -32,6 +32,17 @@ fi
 
 command -v claude >/dev/null || { echo "claude not found" >&2; exit 1; }
 command -v jq >/dev/null || { echo "jq not found" >&2; exit 1; }
+
+# Claude Code MCP servers, at user scope so every project has them. The OAuth
+# login happens later, with /mcp in a Claude Code session.
+while read -r name url; do
+  if claude mcp get "$name" >/dev/null 2>&1; then
+    ok "Claude MCP server already added: $name"
+  else
+    claude mcp add --scope user --transport http "$name" "$url"
+    ok "Claude MCP server added: $name (log in with /mcp in Claude Code)"
+  fi
+done < <(list_from "$AI_DIR/plugins/claude-mcp-servers.txt")
 
 known=$(claude plugin marketplace list --json | jq -r '.[].repo // empty')
 while IFS= read -r repo; do
