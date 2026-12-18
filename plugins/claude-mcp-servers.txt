@@ -3,3 +3,6 @@
 # Log in (OAuth, per machine) with /mcp in a Claude Code session.
 
 flare https://flareapp.io/mcp
+# The login asks for an access level per organization. "Read only" can't deploy;
+# "Read and write" can, "Full access" can also delete environments.
+laravel-cloud https://cloud.laravel.com/mcp

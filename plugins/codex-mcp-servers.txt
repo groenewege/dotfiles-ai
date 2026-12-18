@@ -4,3 +4,5 @@
 
 notion https://mcp.notion.com/mcp
 flare https://flareapp.io/mcp https://flareapp.io/mcp
+# Access level per organization at login: see claude-mcp-servers.txt.
+laravel-cloud https://cloud.laravel.com/mcp
